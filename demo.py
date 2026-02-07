@@ -1,27 +1,21 @@
-
-
 import os
 import sys
 import time
 from pathlib import Path
 
-
 SAMPLE_IMAGE = "samples/demo_image.jpg"
 SAMPLE_AUDIO = "samples/demo_audio.wav"
 
-
 def print_header(text: str):
-    """Print a formatted header."""
+    
     print("\n" + "=" * 70)
     print(f"  {text}")
     print("=" * 70)
 
-
 def print_step(step: int, text: str):
-    """Print a numbered step."""
+    
     print(f"\n[Step {step}] {text}")
     print("-" * 50)
-
 
 def demo_text_only():
     
@@ -37,7 +31,6 @@ def demo_text_only():
     
     print(f"\nResponse:\n{response}")
     return response
-
 
 def demo_image_and_text():
     
@@ -60,7 +53,6 @@ def demo_image_and_text():
     print(f"\nResponse:\n{response}")
     return response
 
-
 def demo_audio_transcription():
    
     print_header("Demo 3: Audio Transcription")
@@ -79,7 +71,6 @@ def demo_audio_transcription():
     
     print(f"\nTranscription:\n{transcription}")
     return transcription
-
 
 def demo_multimodal_full():
     
@@ -130,7 +121,6 @@ def demo_multimodal_full():
     
     return result
 
-
 def demo_image_captioning():
     
     print_header("Demo 5: Image Captioning")
@@ -157,7 +147,6 @@ def demo_image_captioning():
         print(f"  {i}. {desc}")
     
     return detailed
-
 
 def run_all_demos():
     
@@ -198,7 +187,6 @@ def run_all_demos():
         print(f"  {name}: {status}")
     
     return results
-
 
 def interactive_mode():
     
@@ -243,7 +231,6 @@ def interactive_mode():
             print(f"Modalities: {', '.join(result['modalities_processed'])}")
             print(f"{'-' * 50}")
             print(f"\nResponse:\n{result['response']}\n")
-
 
 if __name__ == "__main__":
     import argparse

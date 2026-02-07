@@ -1,30 +1,30 @@
 # Sample Files
 
-This folder contains demo files for testing the Multimodal AI Application.
+This directory contains sample files for testing the Multimodal AI Application.
 
 ## Available Samples
 
 | File | Type | Description |
 |------|------|-------------|
-| `demo_image.jpg` | Image | Sunset over ocean with lighthouse |
+| `demo_image.png` | Image | Sample image for vision testing |
 | `demo_audio.wav` | Audio | Sample audio for transcription testing |
 
 ## Usage
 
+### CLI
 ```bash
-# Test with demo image
-python main.py --image samples/demo_image.jpg --text "Describe this image"
-
-# Test with demo audio
+python main.py --image samples/demo_image.png --text "Describe this image"
 python main.py --audio samples/demo_audio.wav
-
-# Test both
-python main.py --image samples/demo_image.jpg --audio samples/demo_audio.wav --text "What do you see and hear?"
 ```
 
-## Adding Your Own Samples
+### API
+```bash
+curl -X POST "http://localhost:8000/api/caption" -F "image=@samples/demo_image.png"
+curl -X POST "http://localhost:8000/api/transcribe" -F "audio=@samples/demo_audio.wav"
+```
 
-Place your test files here:
-- **Images**: `.jpg`, `.png`, `.jpeg`, `.webp`
-- **Audio**: `.wav`, `.mp3`, `.m4a`, `.ogg`
-- **Video**: `.mp4`, `.mov`, `.avi`, `.webm`
+## Creating Your Own Samples
+
+- **Images**: JPG, PNG, WEBP (max 20MB)
+- **Audio**: WAV, MP3, M4A (max 50MB)
+- **Video**: MP4, MOV, AVI (max 100MB)

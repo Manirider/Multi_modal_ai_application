@@ -1,31 +1,43 @@
+# Multimodal AI Application - Dependencies
+# Python 3.9+ required
 
+# Core AI/ML
 torch>=2.0.0
 transformers>=4.30.0
-openai>=1.0.0
-openai-whisper>=20230918
-opencv-python>=4.8.0
 Pillow>=10.0.0
-python-dotenv>=1.0.0
 
-# TTS is optional (requires Python <3.12)
-# TTS>=0.20.0
+# Vision Processing
+opencv-python>=4.8.0
 
+# Audio Processing
+openai-whisper>=20230918
 
+# LLM Providers
+openai>=1.0.0
+google-generativeai>=0.3.0
+
+# Video Processing
+imageio[ffmpeg]>=2.31.0
+moviepy>=1.0.3
+
+# Web Framework
 fastapi>=0.100.0
 uvicorn>=0.23.0
 python-multipart>=0.0.6
-
-
 pydantic>=2.0.0
-
-
-pytest>=7.4.0
-pytest-asyncio>=0.21.0
-httpx>=0.24.0
-
-
-numpy>=1.24.0
 
 # Frontend
 streamlit>=1.24.0
 watchdog>=3.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+httpx>=0.24.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Optional: TTS (requires Python <3.12)
+# coqui-tts>=0.22.0

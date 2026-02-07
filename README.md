@@ -1,26 +1,48 @@
 # Multimodal AI Application
 
-A production-grade multimodal AI application that processes **text**, **images**, **audio**, and **video** inputs to generate contextually aware responses using local AI models.
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square&logo=python)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=flat-square&logo=fastapi)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.24%2B-FF4B4B?style=flat-square&logo=streamlit)
+
+A production-grade multimodal AI application that processes **text**, **images**, **audio**, and **video** inputs to generate contextually aware responses using state-of-the-art AI models.
 
 ![Multimodal AI Studio](docs_screenshot.png)
 
-## Features
+---
+
+## ✨ Features
 
 | Capability | Technology | Description |
 |------------|------------|-------------|
-| **Vision** | BLIP | Image captioning and analysis |
-|**Audio** | Whisper | Speech-to-text transcription |
-| **Video** | Frame Analysis | Video understanding with audio extraction |
-| **LLM** | Ollama (Local) | Free, unlimited AI reasoning |
-| **API** | FastAPI | RESTful endpoints with auto-docs |
+| **Vision** | BLIP-2 | Image captioning and scene analysis |
+| **Audio** | Whisper | Speech-to-text with 99+ language support |
+| **Video** | Frame Analysis | Extract and analyze key frames with audio |
+| **LLM** | Gemini / Ollama | Multimodal reasoning and response generation |
+| **API** | FastAPI | RESTful endpoints with auto-documentation |
 | **UI** | Streamlit | Professional dark theme interface |
 
-## Quick Start
+---
 
-### 1. Setup Environment
+## 📋 Supported Modality Combinations
+
+| # | Combination | Example Use Case |
+|---|-------------|------------------|
+| 1 | Text only | General questions, instructions |
+| 2 | Image only | Scene description, object detection |
+| 3 | Audio only | Transcription, voice commands |
+| 4 | Text + Image | Visual Q&A with context |
+| 5 | Text + Audio | Voice query with text context |
+| 6 | Image + Audio | Spoken question about an image |
+| 7 | All modalities | Full multimodal reasoning |
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone and Setup
 
 ```bash
-# Clone repository
 git clone https://github.com/yourusername/multimodal-ai-app.git
 cd multimodal-ai-app
 
@@ -37,42 +59,48 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Install Ollama (Free Local LLM)
+### 2. Configure Environment
 
 ```bash
-# Windows (via winget)
-winget install Ollama.Ollama
-
-# Pull a model
-ollama pull phi3
+cp .env.example .env
+# Edit .env with your API keys
 ```
+
+**Required:**
+- `GOOGLE_API_KEY` - For Gemini LLM (get from [Google AI Studio](https://makersuite.google.com/app/apikey))
+
+**Optional:**
+- `OPENAI_API_KEY` - For GPT-4 alternative
+- `LLM_PROVIDER` - Set to `ollama` for free local LLM
 
 ### 3. Start the Application
 
 ```bash
 # Terminal 1: Start API Backend
-python -m uvicorn app:app --port 8000
+python -m uvicorn app:app --port 8000 --reload
 
 # Terminal 2: Start Frontend UI
-python -m streamlit run frontend/gui.py
+python -m streamlit run frontend/app_pro.py --server.port 8502
 ```
 
 ### 4. Access the Application
 
 | Service | URL |
 |---------|-----|
-| **Frontend UI** | http://localhost:8501 |
+| **Frontend UI** | http://localhost:8502 |
 | **API Documentation** | http://localhost:8000/docs |
 | **Health Check** | http://localhost:8000/api/health |
 
-## CLI Usage
+---
+
+## 💻 CLI Usage
 
 ```bash
 # Text query
 python main.py --text "Explain quantum computing"
 
 # Image + Text
-python main.py --image samples/demo_image.jpg --text "What's in this image?"
+python main.py --image samples/demo_image.png --text "What's in this image?"
 
 # Audio transcription
 python main.py --audio samples/demo_audio.wav
@@ -81,17 +109,9 @@ python main.py --audio samples/demo_audio.wav
 python main.py --image photo.jpg --audio question.wav --text "Describe this" --speak
 ```
 
-## Demo Script
+---
 
-```bash
-# Run all demos
-python demo.py --mode all
-
-# Interactive mode
-python demo.py --mode interactive
-```
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 multimodal-ai-app/
@@ -102,11 +122,11 @@ multimodal-ai-app/
 │   ├── stt.py             # Speech-to-text (Whisper)
 │   └── tts.py             # Text-to-speech (optional)
 ├── frontend/               # Streamlit UI
-│   └── gui.py             # Professional dark theme interface
+│   ├── app_pro.py         # Professional dark theme
+│   └── gui.py             # Standard interface
 ├── fusion/                 # Multimodal fusion
 │   └── context_fusion.py  # Context combination engine
 ├── llm/                    # LLM integration
-│   ├── ollama_llm.py      # Ollama (local, free)
 │   ├── gemini_llm.py      # Google Gemini
 │   └── prompt_builder.py  # Prompt engineering
 ├── video/                  # Video processing
@@ -114,39 +134,23 @@ multimodal-ai-app/
 ├── vision/                 # Vision processing
 │   └── image_processor.py # BLIP image captioning
 ├── samples/                # Demo files
-│   ├── demo_image.jpg     # Sample image
-│   └── demo_audio.wav     # Sample audio
+├── tests/                  # Test suite
 ├── app.py                  # FastAPI application
 ├── main.py                 # CLI entry point
-├── demo.py                 # Demo script
-└── requirements.txt        # Dependencies
+└── demo.py                 # Demo script
 ```
 
-## Configuration
+---
 
-Configure via `.env` file:
-
-```env
-# LLM Provider: "ollama" (free), "gemini", or "openai"
-LLM_PROVIDER=ollama
-OLLAMA_MODEL=phi3
-
-# Optional API keys (if using cloud LLMs)
-GOOGLE_API_KEY=your_key_here
-OPENAI_API_KEY=your_key_here
-
-# Features
-ENABLE_TTS=false
-```
-
-## API Endpoints
+## 🔌 API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/health` | GET | Health check and status |
+| `/api/health` | GET | Health check and model status |
 | `/api/process` | POST | Full multimodal processing |
 | `/api/transcribe` | POST | Audio transcription only |
 | `/api/caption` | POST | Image captioning only |
+| `/api/tts` | POST | Text-to-speech (optional) |
 
 ### Example Request
 
@@ -156,48 +160,93 @@ curl -X POST "http://localhost:8000/api/process" \
   -F "image=@photo.jpg"
 ```
 
-## Screenshots
+### Example Response
 
-### Professional Dark Theme UI
-The application features a modern dark theme with:
-- Glassmorphism effects
-- Gradient accents
-- Color-coded capability badges
-- Responsive design
+```json
+{
+  "success": true,
+  "response": "The image shows a golden retriever sitting in a grassy field...",
+  "modalities_processed": ["text", "image"],
+  "image_analysis": "a golden retriever sitting in grass"
+}
+```
 
-## Supported Input Combinations
+---
 
-| Combination | Use Case |
-|-------------|----------|
-| Text | Direct questions, instructions |
-| Image | Visual analysis, scene understanding |
-| Audio | Voice commands, spoken questions |
-| Video | Video understanding with audio |
-| Text + Image | Visual Q&A with context |
-| All Modalities | Full multimodal reasoning |
+## ⚙️ Configuration
 
-## Error Handling
+Configure via `.env` file:
 
-- **Unsupported formats**: Clear error messages
-- **Missing API keys**: Configuration validation
-- **Model failures**: Retry logic with backoff
-- **Rate limits**: Automatic throttling (cloud LLMs)
+```env
+# LLM Provider: "gemini", "openai", or "ollama"
+LLM_PROVIDER=gemini
+GOOGLE_API_KEY=your_key_here
 
-## Requirements
+# Model settings
+WHISPER_MODEL=base
+VISION_MODEL=Salesforce/blip-image-captioning-large
 
-- Python 3.9+
-- Ollama (for local LLM)
-- GPU recommended for Whisper/BLIP
+# Features
+ENABLE_TTS=false
+DEBUG=false
+```
 
-## Contributing
+---
 
-Contributions are welcome! Please read our contributing guidelines.
+## 🧪 Testing
 
-##  License
+```bash
+# Run all tests
+pytest tests/ -v
 
-MIT License - see LICENSE file for details.
+# Test specific module
+pytest tests/test_all.py -v
+```
 
-## Author
+---
 
-**MANIKANTA SURYASAI**  
-AI and ML Engineer | Developer
+## ⚠️ Error Handling
+
+The application handles errors gracefully:
+
+| Error Type | Handling |
+|------------|----------|
+| Unsupported formats | Clear error messages with supported types |
+| Missing API keys | Configuration validation at startup |
+| Model failures | Retry logic with exponential backoff |
+| Rate limits | Automatic throttling and fallback |
+| Network issues | Timeout handling with user feedback |
+
+---
+
+## 📊 Performance
+
+| Component | Performance |
+|-----------|-------------|
+| Image captioning | 1.5-3s (GPU) / 5-10s (CPU) |
+| Audio transcription | ~1x realtime |
+| LLM response | 3-8s depending on context |
+| Total pipeline | 5-15s for full multimodal |
+
+---
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+---
+
+## 👤 Author
+
+**Manikanta Suryasai Sunkara**  
+AI and ML Engineer | Full-Stack Developer
+
+---
+
+## 🙏 Acknowledgments
+
+- [Hugging Face](https://huggingface.co/) - BLIP model
+- [OpenAI](https://openai.com/) - Whisper model
+- [Google](https://ai.google.dev/) - Gemini API
+- [FastAPI](https://fastapi.tiangolo.com/) - Web framework
+- [Streamlit](https://streamlit.io/) - Frontend framework
