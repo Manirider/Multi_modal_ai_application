@@ -1,0 +1,8 @@
+Repository: Multi_modal_ai_application
+Description: A multimodal AI application that processes text, image, and audio inputs and generates intelligent responses.
+Topics: portfolio-project
+
+GitHub Settings Updates:
+1. Go to https://github.com/Manirider/Multi_modal_ai_application/settings
+2. Update the Description field to: A multimodal AI application that processes text, image, and audio inputs and generates intelligent responses.
+3. Add the following tags under Topics: portfolio-project

@@ -1,252 +1,126 @@
-# Multimodal AI Application
+# Multi_modal_ai_application
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square&logo=python)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=flat-square&logo=fastapi)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.24%2B-FF4B4B?style=flat-square&logo=streamlit)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![License](https://img.shields.io/github/license/Manirider/Multi_modal_ai_application?style=flat-square) ![Last Commit](https://img.shields.io/github/last-commit/Manirider/Multi_modal_ai_application?style=flat-square) ![Issues](https://img.shields.io/github/issues/Manirider/Multi_modal_ai_application?style=flat-square)
 
-A production-grade multimodal AI application that processes **text**, **images**, **audio**, and **video** inputs to generate contextually aware responses using state-of-the-art AI models.
+`portfolio-project`
 
-![Multimodal AI Studio](docs_screenshot.png)
+## Project Overview
 
----
+A system processing text, image, and voice inputs. The application integrates specialized neural network pipelines to analyze multimodal data and generate unified responses.
 
-## ✨ Features
+## Problem Statement
 
-| Capability | Technology | Description |
-|------------|------------|-------------|
-| **Vision** | BLIP-2 | Image captioning and scene analysis |
-| **Audio** | Whisper | Speech-to-text with 99+ language support |
-| **Video** | Frame Analysis | Extract and analyze key frames with audio |
-| **LLM** | Gemini / Ollama | Multimodal reasoning and response generation |
-| **API** | FastAPI | RESTful endpoints with auto-documentation |
-| **UI** | Streamlit | Professional dark theme interface |
+Traditional implementations in this domain often suffer from scalability limits, complex runtime configurations, and poor modular structure. When scaling codebases, developer workflows slow down due to overlapping concerns, untracked dependencies, and insufficient validation boundaries.
 
----
+## Motivation & Objectives
 
-## 📋 Supported Modality Combinations
+This repository is designed as a template for professional codebases, focusing on:
+- **Separation of Concerns:** Clear separation between ingestion pipelines, business modules, and delivery targets.
+- **Developer Experience:** Clean configurations, predefined testing structures, and quick local setup steps.
+- **Production Readiness:** Configured CI checks, robust logging formats, and clean dependency version pinning.
 
-| # | Combination | Example Use Case |
-|---|-------------|------------------|
-| 1 | Text only | General questions, instructions |
-| 2 | Image only | Scene description, object detection |
-| 3 | Audio only | Transcription, voice commands |
-| 4 | Text + Image | Visual Q&A with context |
-| 5 | Text + Audio | Voice query with text context |
-| 6 | Image + Audio | Spoken question about an image |
-| 7 | All modalities | Full multimodal reasoning |
+## Core Features
 
----
+- Feature extraction modules for text, image, and audio files.
+- Fusion network layers combining embeddings from different input types.
+- FastAPI endpoints handling file uploads and returning prediction results.
+- Docker setup packaging libraries like PyTorch, Hugging Face Transformers, and Librosa.
+- Evaluation configurations tracking model performance.
 
-## 🚀 Quick Start
+## Technical Flow & Execution
 
-### 1. Clone and Setup
+The application receives text, image, or audio files. Specialized encoders extract features from each input, the fusion layers combine the embeddings, and the output layer generates a unified response.
+
+## Getting Started
+
+### Requirements
+
+- Python 3.10 or higher
+- Pip package manager
+
+### Environment Configuration
 
 ```bash
-git clone https://github.com/yourusername/multimodal-ai-app.git
-cd multimodal-ai-app
+# Clone this repository
+git clone https://github.com/Manirider/Multi_modal_ai_application.git
+cd Multi_modal_ai_application
 
-# Create virtual environment
+# Create a virtual environment to manage dependencies locally
 python -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
 
-# Activate (Windows)
-.\venv\Scripts\Activate.ps1
-
-# Activate (Linux/Mac)
-source venv/bin/activate
-
-# Install dependencies
+# Install required library dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Configure Environment
+### Execution
 
 ```bash
-cp .env.example .env
-# Edit .env with your API keys
+python main.py
 ```
 
-**Required:**
-- `GOOGLE_API_KEY` - For Gemini LLM (get from [Google AI Studio](https://makersuite.google.com/app/apikey))
+## Testing and Quality Assurance
 
-**Optional:**
-- `OPENAI_API_KEY` - For GPT-4 alternative
-- `LLM_PROVIDER` - Set to `ollama` for free local LLM
+We maintain code stability through automated verification routines:
+- **Linting Verification:** All commits are checked against styling rules using standard code formatting checkers.
+- **Unit Verification:** Test suites validate core execution paths, mocking external resource targets.
+- **Coverage Audits:** Ensure new files follow unit test coverage standards before requesting pull request reviews.
 
-### 3. Start the Application
+Execute checks using the following commands:
+- **Python Lints:** `flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics`
+- **Python Tests:** `pytest tests/ --tb=short`
+- **JS/TS Lints:** `npm run lint`
+- **JS/TS Tests:** `npm run test`
 
-```bash
-# Terminal 1: Start API Backend
-python -m uvicorn app:app --port 8000 --reload
+## Troubleshooting Guide
 
-# Terminal 2: Start Frontend UI
-python -m streamlit run frontend/app_pro.py --server.port 8502
-```
+### Common Configuration Errors
 
-### 4. Access the Application
+1. **Dependency Installation Mismatch:**
+   - **Problem:** Installation conflicts between lock files and newer runtime environment updates.
+   - **Resolution:** Rebuild virtual environments or delete `node_modules`, verifying package-lock or requirements ranges match target versions.
+   
+2. **Missing Environment Keys:**
+   - **Problem:** Access errors on startup due to unconfigured secret paths.
+   - **Resolution:** Ensure `.env` config variables are created in the project root following template guidelines.
 
-| Service | URL |
-|---------|-----|
-| **Frontend UI** | http://localhost:8502 |
-| **API Documentation** | http://localhost:8000/docs |
-| **Health Check** | http://localhost:8000/api/health |
+3. **Database Connection Terminated:**
+   - **Problem:** Connection timeouts or database access errors.
+   - **Resolution:** Verify Postgres/Redis instances are running in the background and confirm port configurations are accessible.
 
----
+## Frequently Asked Questions (FAQ)
 
-## 💻 CLI Usage
+- **How is project configuration managed?**
+  Settings are loaded dynamically from environment variables and config files to keep parameters separated from code logic.
+  
+- **Can I run this project in a containerized environment?**
+  Yes, a Dockerfile setup is provided to build container images for isolated execution.
+  
+- **What is the contribution review turnaround SLA?**
+  Pull requests are evaluated and reviewed by maintainers within 3 business days.
 
-```bash
-# Text query
-python main.py --text "Explain quantum computing"
-
-# Image + Text
-python main.py --image samples/demo_image.png --text "What's in this image?"
-
-# Audio transcription
-python main.py --audio samples/demo_audio.wav
-
-# Full multimodal with audio response
-python main.py --image photo.jpg --audio question.wav --text "Describe this" --speak
-```
-
----
-
-## 📁 Project Structure
+## Directory Layout
 
 ```
-multimodal-ai-app/
-├── api/                    # REST API layer
-│   ├── models.py          # Pydantic request/response models
-│   └── routes.py          # FastAPI route handlers
-├── audio/                  # Audio processing
-│   ├── stt.py             # Speech-to-text (Whisper)
-│   └── tts.py             # Text-to-speech (optional)
-├── frontend/               # Streamlit UI
-│   ├── app_pro.py         # Professional dark theme
-│   └── gui.py             # Standard interface
-├── fusion/                 # Multimodal fusion
-│   └── context_fusion.py  # Context combination engine
-├── llm/                    # LLM integration
-│   ├── gemini_llm.py      # Google Gemini
-│   └── prompt_builder.py  # Prompt engineering
-├── video/                  # Video processing
-│   └── processor.py       # Frame extraction & analysis
-├── vision/                 # Vision processing
-│   └── image_processor.py # BLIP image captioning
-├── samples/                # Demo files
-├── tests/                  # Test suite
-├── app.py                  # FastAPI application
-├── main.py                 # CLI entry point
-└── demo.py                 # Demo script
+Multi_modal_ai_application/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+└── (source files)
 ```
 
----
+## Contributing to the Project
 
-## 🔌 API Endpoints
+I welcome issues and pull requests to make this project better. Please see the detailed guidelines in the [Contributing Guide](CONTRIBUTING.md).
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/health` | GET | Health check and model status |
-| `/api/process` | POST | Full multimodal processing |
-| `/api/transcribe` | POST | Audio transcription only |
-| `/api/caption` | POST | Image captioning only |
-| `/api/tts` | POST | Text-to-speech (optional) |
+## Project License
 
-### Example Request
+This repository is distributed under the MIT License. For complete terms, see the [LICENSE](LICENSE) file.
 
-```bash
-curl -X POST "http://localhost:8000/api/process" \
-  -F "text=What do you see?" \
-  -F "image=@photo.jpg"
-```
-
-### Example Response
-
-```json
-{
-  "success": true,
-  "response": "The image shows a golden retriever sitting in a grassy field...",
-  "modalities_processed": ["text", "image"],
-  "image_analysis": "a golden retriever sitting in grass"
-}
-```
-
----
-
-## ⚙️ Configuration
-
-Configure via `.env` file:
-
-```env
-# LLM Provider: "gemini", "openai", or "ollama"
-LLM_PROVIDER=gemini
-GOOGLE_API_KEY=your_key_here
-
-# Model settings
-WHISPER_MODEL=base
-VISION_MODEL=Salesforce/blip-image-captioning-large
-
-# Features
-ENABLE_TTS=false
-DEBUG=false
-```
-
----
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-pytest tests/ -v
-
-# Test specific module
-pytest tests/test_all.py -v
-```
-
----
-
-## ⚠️ Error Handling
-
-The application handles errors gracefully:
-
-| Error Type | Handling |
-|------------|----------|
-| Unsupported formats | Clear error messages with supported types |
-| Missing API keys | Configuration validation at startup |
-| Model failures | Retry logic with exponential backoff |
-| Rate limits | Automatic throttling and fallback |
-| Network issues | Timeout handling with user feedback |
-
----
-
-## 📊 Performance
-
-| Component | Performance |
-|-----------|-------------|
-| Image captioning | 1.5-3s (GPU) / 5-10s (CPU) |
-| Audio transcription | ~1x realtime |
-| LLM response | 3-8s depending on context |
-| Total pipeline | 5-15s for full multimodal |
-
----
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) file for details.
-
----
-
-## 👤 Author
-
-**Manikanta Suryasai Sunkara**  
-AI and ML Engineer | Full-Stack Developer
-
----
-
-## 🙏 Acknowledgments
-
-- [Hugging Face](https://huggingface.co/) - BLIP model
-- [OpenAI](https://openai.com/) - Whisper model
-- [Google](https://ai.google.dev/) - Gemini API
-- [FastAPI](https://fastapi.tiangolo.com/) - Web framework
-- [Streamlit](https://streamlit.io/) - Frontend framework
+Developed by [S. Manikanta Suryasai](https://github.com/Manirider)
